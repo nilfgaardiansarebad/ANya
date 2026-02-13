@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Аня 💕 14 февраля</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #fff2f5;
+            padding: 10px;
+            position: relative;
+        }
+
+        /* АНИМАЦИЯ ФОНА (двигающиеся разводы) */
+        .moving-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle at 30% 30%, #ffe4ea, #ffeef2);
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.7;
+            animation: moveBlob 20s infinite alternate ease-in-out;
+        }
+
+        .blob1 {
+            top: -200px;
+            left: -200px;
+            background: #ffe1e8;
+            animation-duration: 25s;
+        }
+
+        .blob2 {
+            bottom: -250px;
+            right: -200px;
+            background: #ffdae2;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+
+        .blob3 {
+            top: 30%;
+            left: 20%;
+            background: #ffeef0;
+            width: 500px;
+            height: 500px;
+            opacity: 0.5;
+            animation-duration: 28s;
+        }
+
+        @keyframes moveBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 8%) scale(1.1); }
+        }
+
+        /* ОСНОВНАЯ КАРТОЧКА */
+        .card {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 48px;
+            padding: 30px 22px;
+            box-shadow: 0 25px 40px rgba(255, 160, 180, 0.25),
+                        0 0 0 2px rgba(255, 255, 255, 0.8),
+                        inset 0 0 30px rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 220, 230, 0.5);
+        }
+
+        /* ИМЯ */
+        .name-wrapper {
+            background: white;
+            border-radius: 100px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 3px solid #ffe2e8;
+            box-shadow: 0 6px 0 #ffd3da;
+        }
+
+        .name-wrapper h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: #bc3f4f;
+            letter-spacing: 3px;
+            line-height: 1;
+            text-shadow: 0 2px 0 #ffe9ec;
+        }
+
+        /* ДАТА */
+        .date-badge {
+            background: white;
+            border: 2.5px solid #ffbcc9;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #802e3a;
+            display: inline-block;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 0 #ffd0d6;
+        }
+
+        /* КНОПКА-ПЕЧАТЬ */
+        .open-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 10px 0 30px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .circle {
+            width: 180px;
+            height: 180px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 0 #ffcbd3, 0 25px 40px rgba(255, 130, 160, 0.3);
+            border: 4px solid #fff5f7;
+            margin-bottom: 15px;
+            transition: all 0.2s;
+        }
+
+        .circle span {
+            font-size: 85px;
+            transition: transform 0.3s;
+            color: #ff5f7c;
+            filter: drop-shadow(0 5px 5px rgba(255, 120, 140, 0.3));
+        }
+
+        .open-button:active .circle {
+            transform: scale(0.96);
+            box-shadow: 0 8px 0 #ffcbd3, 0 25px 40px rgba(255, 130, 160, 0.3);
+        }
+
+        .label {
+            background: white;
+            padding: 14px 35px;
+            border-radius: 60px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #692a34;
+            border: 3px solid #ffcbd3;
+            box-shadow: 0 10px 0 #ffb1bd, 0 15px 30px rgba(255, 150, 170, 0.2);
+            letter-spacing: 4px;
+            transition: 0.1s;
+        }
+
+        .open-button:active .label {
+            transform: translateY(6px);
+            box-shadow: 0 4px 0 #ffb1bd, 0 15px 30px rgba(255, 150, 170, 0.2);
+        }
+
+        /* СООБЩЕНИЕ — ТЕКСТ УМЕНЬШИЛ */
+        .message-block {
+            background: white;
+            border-radius: 36px;
+            padding: 25px 20px;
+            border: 3px solid #ffd6df;
+            box-shadow: 0 12px 0 #ffc0cb, inset 0 0 25px #fff5f7;
+            display: none;
+            animation: slideUp 0.4s ease-out;
+            margin-top: 15px;
+        }
+
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ⭐️ ГЛАВНОЕ ИЗМЕНЕНИЕ — ТЕКСТ СТАЛ МЕНЬШЕ ⭐️ */
+        .message-text {
+            font-size: 1.5rem;    /* было 1.9rem, уменьшил */
+            font-weight: 500;
+            color: #2a1b1d;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            background: #fffafb;
+            padding: 25px 20px;
+            border-radius: 28px;
+            border: 3px dashed #ffb6c6;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            word-break: break-word;
+            margin-bottom: 18px;
+            box-shadow: inset 0 0 0 2px white, inset 0 0 15px #ffeef0;
+        }
+
+        /* Теперь помещается 8-10 слов в строке вместо 3-4 */
+
+        .signature-small {
+            font-size: 1.5rem;    /* тоже уменьшил */
+            color: #a53f4b;
+            font-weight: 600;
+            text-align: right;
+            border-top: 2px solid #ffe2e7;
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .signature-small span {
+            background: #fff2f4;
+            padding: 6px 20px;
+            border-radius: 50px;
+            border: 2px solid #ffcbd3;
+            font-size: 1.3rem;
+        }
+
+        /* НИЖНИЙ БЛОК */
+        .footer-white {
+            background: white;
+            border-radius: 50px;
+            padding: 12px 20px;
+            margin-top: 25px;
+            text-align: center;
+            border: 2px solid #ffe2e8;
+            color: #802e3a;
+            font-weight: 500;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 0 #ffd3da;
+        }
+
+        /* ДЛЯ ОЧЕНЬ МАЛЕНЬКИХ */
+        @media (max-width: 380px) {
+            .circle {
+                width: 160px;
+                height: 160px;
+            }
+            .circle span {
+                font-size: 75px;
+            }
+            .label {
+                font-size: 1.6rem;
+                padding: 12px 28px;
+            }
+            .name-wrapper h1 {
+                font-size: 3.2rem;
+            }
+            .message-text {
+                font-size: 1.4rem;  /* ещё меньше для крошек */
+                padding: 20px 15px;
+            }
+            .signature-small {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ФОН: движущиеся разводы -->
+    <div class="moving-bg">
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+    </div>
+
+    <!-- КАРТОЧКА -->
+    <div class="card">
+
+        <!-- Имя АНЯ -->
+        <div style="text-align: center;">
+            <div class="name-wrapper">
+                <h1>АНЯ</h1>
+            </div>
+        </div>
+
+        <!-- Дата -->
+        <div style="text-align: center;">
+            <div class="date-badge">
+                💗 14 февраля
+            </div>
+        </div>
+
+        <!-- КНОПКА -->
+        <div class="open-button" id="openCard">
+            <div class="circle" id="circleIcon">
+                <span id="iconEmoji">💌</span>
+            </div>
+            <div class="label" id="labelText">
+                ОТКРЫТЬ
+            </div>
+        </div>
+
+        <!-- СООБЩЕНИЕ -->
+        <div id="secretMessage" class="message-block">
+            <div id="messageContent" class="message-text">
+                <!-- сюда вставится текст -->
+            </div>
+            <div class="signature-small">
+                <span>с 14 февраля</span>
+                ❤️
+            </div>
+        </div>
+
+        <!-- Нижняя плашка -->
+        <div style="text-align: center;">
+            <div class="footer-white">
+                ✨ Аня Анюта Анечка Аннриета Анюша Нюша Анета Нюта ✨
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            "use strict";
+
+            // =========================================
+            // ТВОЁ СООБЩЕНИЕ — ТЕПЕРЬ ТЕКСТА БОЛЬШЕ
+            // =========================================
+            const yourWords = `Моя любимая Анна,
+
+Сегодня 14 февраля, и я хочу сказать тебе самое главное.
+Ты делаешь мою жизнь светлой, тёплой и настоящей.
+Рядом с тобой всё обретает смысл.
+ я хочу тебе сказать что моя любовь к тебе не имеет календарь, и каждый день пытаюсь тебе показывать насколько я тебя люблю по факту, ты изменила мою жизнь на 180 градусов, пришла в момент где я потереным был и стабилизировала моё моральное состояние. Я желаю нам успех в наших отношениях и чтоб наша любовь никогда не имела ограничение а только больше становилась, желаю чтоб ты осталась в моей жизни до её конца, чтоб наши сердца всегда горели любовью, хочу чтоб мы всегда оказывали поддержку и помощь друг другу безусловно. В конце я хочу сказать что Я ТЕБЯ ЛЮБЛЮ, искренной, честной настоящей любовью
+Спасибо, что ты есть. 
+
+
+Мундер.
+`;
+            // =========================================
+
+            // Элементы
+            const openZone = document.getElementById('openCard');
+            const secretDiv = document.getElementById('secretMessage');
+            const messageDisplay = document.getElementById('messageContent');
+            const icon = document.getElementById('iconEmoji');
+            const label = document.getElementById('labelText');
+            const circle = document.getElementById('circleIcon');
+
+            // Устанавливаем текст
+            if (messageDisplay) {
+                messageDisplay.innerHTML = yourWords.replace(/\n/g, '<br>');
+            }
+
+            // Функция открытия
+            function openMessage() {
+                if (secretDiv.style.display === 'none' || getComputedStyle(secretDiv).display === 'none') {
+                    secretDiv.style.display = 'block';
+                    
+                    // Меняем кнопку
+                    icon.textContent = '❤️';
+                    label.textContent = 'ОТКРЫТО';
+                    label.style.background = '#fff0f2';
+                    
+                    // Лёгкая вибрация
+                    if (navigator.vibrate) navigator.vibrate(15);
+                    
+                    // Эффект
+                    circle.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        circle.style.transform = 'scale(1)';
+                    }, 200);
+                }
+            }
+
+            // Обработчики
+            openZone.addEventListener('click', function(e) {
+                e.preventDefault();
+                openMessage();
+            });
+
+            openZone.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                openMessage();
+            }, { passive: false });
+
+            // Скрываем изначально
+            secretDiv.style.display = 'none';
+
+            // Убираем выделение
+            openZone.style.webkitTapHighlightColor = 'transparent';
+        })();
+    </script>
+
+    <style>
+        .open-button {
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+        .circle, .label {
+            cursor: pointer;
+        }
+    </style>
+
+</body>
+</html>
